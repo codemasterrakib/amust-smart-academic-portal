@@ -1,3 +1,4 @@
+const API_BASE = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import ReactApexChart from "react-apexcharts";
 import jsPDF from "jspdf";
@@ -79,7 +80,7 @@ export default function App() {
     if (tierFilter !== "All") params.set("tier", tierFilter);
     if (deptFilter !== "All") params.set("department", deptFilter);
 
-    const res = await fetch(`/api/students?${params.toString()}`);
+    const res = await fetch(`${API_BASE}/api/students?${params.toString()}`);
     const data = await res.json();
     setSummary(data.summary);
     setStudents(data.students || []);
@@ -91,7 +92,7 @@ export default function App() {
   };
 
   const fetchInterventions = async () => {
-    const res = await fetch("/api/interventions");
+    const res = await fetch(`${API_BASE}/api/interventions`);
     const data = await res.json();
     setInterventions(data.interventions || []);
   };
@@ -142,7 +143,7 @@ export default function App() {
     formData.append("file", file);
 
     try {
-      const res = await fetch("/api/students/upload?mode=merge", {
+      const res = await fetch(`${API_BASE}/api/students/upload?mode=merge`, {
         method: "POST",
         body: formData,
       });
@@ -157,7 +158,7 @@ export default function App() {
   };
 
   const handleStatusChange = async (id, status) => {
-    await fetch(`/api/interventions/${id}`, {
+    await fetch(`${API_BASE}/api/interventions/${id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ status }),

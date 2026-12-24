@@ -1,3 +1,4 @@
+const API_BASE = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 import React, { useState } from "react";
 import { X, Calendar, Clock, FileText } from "lucide-react";
 
@@ -21,7 +22,7 @@ export default function InterventionModal({ student, onClose, onSaved }) {
     setError("");
 
     try {
-      const res = await fetch("/api/interventions", {
+      const res = await fetch(`${API_BASE}/api/interventions`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
