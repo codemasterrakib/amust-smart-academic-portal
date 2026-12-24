@@ -1,0 +1,6 @@
+id,name,email,department,semester,attendance,currentGpa,previousGpa,assignmentDelays,prereqFailures
+CS-2025-101,Mehedi Hasan,mehedi.h@university.edu,Computer Science,4,48,1.85,2.80,5,2
+CS-2025-102,Tasnim Ahmed,tasnim.a@university.edu,Computer Science,5,72,2.60,3.10,3,1
+EEE-2025-103,Shafin Karim,shafin.k@university.edu,Electrical Engineering,6,95,3.88,3.82,0,0
+SE-2025-104,Maliha Noor,maliha.n@university.edu,Software Engineering,3,59,2.10,2.75,4,1
+BBA-2025-105,Arifur Rahman,arifur.r@university.edu,Business Administration,5,82,3.12,3.30,1,0
